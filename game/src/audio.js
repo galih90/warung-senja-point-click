@@ -130,8 +130,61 @@ export function createAudio() {
     [0, 2, 4, 6, 4, 2, 0].forEach((n, i) => pluck(PENTA[n % PENTA.length], t0 + i * 0.18, 1.1, 0.2));
   }
 
+  /** Siulan ketel saat mendidih: dua nada tinggi naik-turun. */
+  function whistle() {
+    if (!ensure() || muted) return;
+    if (ctx.state === 'suspended') void ctx.resume();
+    const t0 = ctx.currentTime + 0.01;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(1800, t0);
+    osc.frequency.linearRampToValueAtTime(2400, t0 + 0.25);
+    osc.frequency.linearRampToValueAtTime(1800, t0 + 0.5);
+    osc.frequency.linearRampToValueAtTime(2400, t0 + 0.75);
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(0.09, t0 + 0.05);
+    gain.gain.setValueAtTime(0.09, t0 + 0.7);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+    osc.connect(gain);
+    gain.connect(master);
+    osc.start(t0);
+    osc.stop(t0 + 0.95);
+  }
+
+  /** Tuangan kopi ke cangkir: desir air singkat. */
+  function pour() {
+    if (!ensure() || muted) return;
+    if (ctx.state === 'suspended') void ctx.resume();
+    const len = Math.floor(ctx.sampleRate * 0.7);
+    const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < len; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 900;
+    const gain = ctx.createGain();
+    const t0 = ctx.currentTime;
+    gain.gain.setValueAtTime(0.16, t0);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(master);
+    src.start(t0);
+  }
+
+  /** Jingle radio tua: motif gamelan yang lebih panjang dan riang. */
+  function radioJingle() {
+    if (!ensure() || muted) return;
+    if (ctx.state === 'suspended') void ctx.resume();
+    const t0 = ctx.currentTime + 0.02;
+    [0, 2, 4, 6, 5, 4, 2, 0].forEach((n, i) => pluck(PENTA[n % PENTA.length], t0 + i * 0.14, 0.8, 0.16));
+  }
+
   return {
-    motif, clink, meow, startHiss, stopHiss, winChime,
+    motif, clink, meow, startHiss, stopHiss, winChime, whistle, pour, radioJingle,
     unlock() { ensure(); },
     setMuted(value) { muted = value; },
     get muted() { return muted; },

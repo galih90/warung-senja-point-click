@@ -99,10 +99,13 @@ function runGame() {
     handleActions();
     handleClick();
     world.state.hovered = input.hovered;
+    const wasBoiled = world.state.kettleBoiled;
     while (accumulator >= STEP) {
       world.step(STEP);
       accumulator -= STEP;
     }
+    // Ketel baru saja mendidih: siulan ketel sekali.
+    if (!wasBoiled && world.state.kettleBoiled) audio.whistle();
     renderer.draw(world.state, screen);
   }
 

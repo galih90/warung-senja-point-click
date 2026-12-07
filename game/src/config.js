@@ -35,17 +35,21 @@ export const PALETTE = {
 // Hotspot: nama, kotak (x, y, w, h) di ruang adegan, dan label yang tampil saat di-hover.
 export const HOTSPOTS = {
   cup: { id: 'cup', x: 96, y: 150, w: 150, h: 120, label: 'Rak cangkir' },
+  kopi: { id: 'kopi', x: 430, y: 170, w: 120, h: 120, label: 'Toples kopi bubuk' },
   sugar: { id: 'sugar', x: 300, y: 176, w: 130, h: 110, label: 'Toples gula aren' },
   kettle: { id: 'kettle', x: 560, y: 250, w: 170, h: 150, label: 'Ketel di kompor' },
   darma: { id: 'darma', x: 880, y: 300, w: 260, h: 260, label: 'Pak Darma' },
   oyen: { id: 'oyen', x: 700, y: 470, w: 170, h: 110, label: 'Oyen si kucing' },
+  lastri: { id: 'lastri', x: 410, y: 360, w: 120, h: 170, label: 'Bu Lastri' },
+  radio: { id: 'radio', x: 585, y: 480, w: 90, h: 70, label: 'Radio tua' },
 };
 
 export const HINT_BUTTON = { x: 1208, y: 24, w: 48, h: 48 };
-export const INVENTORY = { x: 24, y: 636, w: 320, h: 60 };
-export const DIALOG = { x: 360, y: 628, w: 896, h: 76 };
+export const INVENTORY = { x: 24, y: 636, w: 424, h: 60 };
+export const DIALOG = { x: 464, y: 628, w: 792, h: 76 };
+export const RECIPE = { x: 852, y: 20, w: 328, h: 124 };
 
 // Ketel butuh sekian detik di atas api sampai mendidih.
 export const BOIL_SECONDS = 4;
-// Langkah cerita, berurutan: cangkir, gula, ketel, sajikan.
-export const STEPS = ['cup', 'sugar', 'kettle', 'serve'];
+// Langkah cerita, berurutan: cangkir, kopi bubuk, gula aren, ketel, sajikan.
+export const STEPS = ['cup', 'kopi', 'sugar', 'kettle', 'serve'];
